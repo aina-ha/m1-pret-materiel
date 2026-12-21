@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+|23h30 | 1 |Complété le HTML + ajout 3 équipements | W3C indisponible | Validation en local avec vnu.jar|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
