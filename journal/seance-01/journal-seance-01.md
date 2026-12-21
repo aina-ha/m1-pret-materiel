@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 00h15| 3 |Ajout Bootstrap sur les 2 pages | | |
 |00h30 | 4 |Tests et captures | Tableau  coupé sur mobile| Ajout de table-responsive|
 |00h45 | 5 |  Création page détail + historique des prêts| | |
-| | 6 | | | |
+| 01h00| 6 | Modification couleurs selon charte ITU| | |
 
 ### Questions posées par le TP
 
