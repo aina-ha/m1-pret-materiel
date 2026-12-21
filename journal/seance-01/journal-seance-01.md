@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 |23h30 | 1 |Complété le HTML + ajout 3 équipements | W3C indisponible | Validation en local avec vnu.jar|
 | 23h55| 2 | Création formulaire + ajout équipements | | |
 | 00h15| 3 |Ajout Bootstrap sur les 2 pages | | |
-| | 4 | | | |
+|00h30 | 4 |Tests et captures | Tableau  coupé sur mobile| Ajout de table-responsive|
 | | 5 | | | |
 | | 6 | | | |
 
@@ -87,7 +87,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Tableau coupé sur mobile| tableau trop large| ajout de table-responsive| tester sur plusieurs largeur ||
 
 ---
 
