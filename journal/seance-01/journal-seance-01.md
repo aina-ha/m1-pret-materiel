@@ -179,7 +179,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Une notion maintenant claire** : fonctionnement de la grille responsive de Bootstrap
 - **Une notion encore floue** : comment Bootstrap affiche l'icône du menu mobile à partir d'un span vide
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
-liste.html, ligne 22  <span class="navbar-toggler-icon"></span>
+liste.html, ligne 22 `<span class="navbar-toggler-icon"></span>`
 - **Part du travail assistée par l'IA** (estimation en %) : 50
 - **Question à poser en début de séance 2** : Comment récupérer les valeurs des champs d'un formulaire avec PHP ?
 
