@@ -2,14 +2,14 @@
 
 | | |
 |---|---|
-| **Numéro ETU** | |
-| **Nom et prénom** | |
-| **Date** | |
+| **Numéro ETU** | ETU003090 |
+| **Nom et prénom** | ANDRIANALIZAKA Aina Harilala|
+| **Date** | 23/02/2026 |
 | **Durée réelle** | |
-| **Dépôt public** | |
+| **Dépôt public** | https://github.com/aina-ha/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
-| **Système et version de PHP** | |
+| **Système et version de PHP** |Ubuntu 24.04, PHP 8.3.6 |
 
 ---
 
@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☑ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☑| ☐ | ☐ |
+| Requêtes préparées | ☐ | ☑ | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☑ | ☐ | ☐ |
+| Échappement et failles XSS | ☑ | ☐ | ☐ | ☐ |
 
 ---
 
@@ -31,9 +31,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
+| 01h45 | 1 | Création et initialisation de la base SQLite | | |
+| 02h04| 2 | 	Affichage dynamique des équipements| | |
+| 02h16| 3 |	Traitement et validation du formulaire | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
