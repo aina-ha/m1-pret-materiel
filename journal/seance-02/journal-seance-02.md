@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 02h16| 3 |	Traitement et validation du formulaire | | |
 | 02h30| 4 | Affichage des détails et de l'historique des prêts| | |
 | 02h40 | 5 | Factorisation de l'en-tête et du pied de page | | |
-| | 6 | | | |
+| 02h50 | 6 | Tests et corrections des failles SQL et XSS | | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -77,23 +77,22 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 4. Expériences de sécurité (partie 6)
 
+
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** : `$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";`
+- **Recherche normale** : recherche de Caméra, affichage d'un seul équipement.
+- **Recherche `' OR '1'='1`** : la requête obtenue est `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`. Les quatre équipements s'affichent car la valeur saisie modifie la requête SQL.
+- **Correction appliquée** : utilisation de `$pdo->prepare($sql)` et de `$stmt->execute(['q' => '%' . $q . '%'])` avec le paramètre `:q`.
+- **Résultat après correction** : aucun équipement trouvé.
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
-
----
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?>`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : boîte d'alerte XSS quiapparait.
+- **Explication** : le navigateur interprète la valeur enregistrée comme du code JavaScript.
+- **Correction appliquée et résultat** : utilisation de `<?= e($pret['emprunteur']) ?>`. Le code est affiché comme du texte et l'alerte ne s'exécute plus.
 
 ## 5. Journal IA
 
@@ -127,37 +126,60 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 3
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** :  3/2 
+- **Essai seul avant le prompt** : récupération des données avec $_POST, chargement des équipements disponibles et validation des champs obligatoires
+- **Prompt envoyé** : Comment faire pour que l'enregistrement du prêt et le changement d'état de l'équipement se fassent ensemble, sans risque d'enregistrer seulement l'un des deux ?
+- **Réponse retenue** : 
+  - Démarrer une transaction avec beginTransaction().
+  - Exécuter les requêtes d'enregistrement et de modification dans cette transaction.
+  - Utiliser commit() si tout s'est bien passé.
+  - Utiliser rollBack() en cas d'erreur pour annuler les modifications.
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : enregistrement d'un prêt et vérification du nouveau état de l'équipement
+- **Apprentissage** : utilisation des transactions pour garantir la cohérence des données
 
 ### Échange n° 4
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : 4/2
+- **Essai seul avant le prompt** : récupération de l'identifiant avec $_GET, affichage des informations et préparation de la requête de l'historique
+- **Prompt envoyé** : Comment gérer le cas où l'identifiant transmis dans l'URL est invalide ou ne correspond à aucun équipement ?
+- **Réponse retenue** : 
+  - Vérifier que l'identifiant est un entier positif.
+  - Vérifier si la requête retourne un équipement.
+  - Utiliser http_response_code(404) si l'équipement est introuvable.
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : test de la page détail avec un identifiant valide puis un identifiant inexistant
+- **Apprentissage** : validation des paramètres transmis dans l'URL
 
 ### Échange n° 5
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
+- **Partie / niveau** : 5/2
+- **Essai seul avant le prompt** : identification des parties communes et séparation de l'en-tête et du pied de page
+- **Prompt envoyé** : Comment utiliser le même fichier header.php sur plusieurs pages tout en gardant un titre et un lien actif différents ?
 - **Réponse retenue** :
+  - Définir une variable $titre dans chaque page avant d'inclure l'en-tête.
+  - Utiliser une variable $pageActive pour identifier la page courante.
+  - Ajouter la classe active selon la valeur de cette variable.
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : affichage des titres et des liens actifs sur les différentes pages
+- **Apprentissage** : partage de variables entre une page PHP et un fichier inclus
 
 
 ### Échange n° 6
 
+- **Partie / niveau** : 6/2
+- **Essai seul avant le prompt** : ajout du champ de recherche et réalisation des 2 expériences en local
+- **Prompt envoyé** : Pourquoi le code JavaScript enregistré peut-il encore s'exécuter dans le navigateur alors que j'utilise déjà une requête préparée ?
+- **Réponse retenue** :
+  - a requête préparée protège la construction de la requête SQL.
+  - Elle n'empêche pas le navigateur d'interpréter une valeur affichée sans échappement.
+  - Utiliser htmlspecialchars à travers la fonction e avant l'affichage des données.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** : comparaison du comportement avant et après les corrections
+- **Apprentissage** : différence entre les injections SQL et les failles XSS
+
+### Échange n° 7
+
 - **Partie / niveau** :
 - **Essai seul avant le prompt** :
 - **Prompt envoyé** :
@@ -165,7 +187,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** :
-
 
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
