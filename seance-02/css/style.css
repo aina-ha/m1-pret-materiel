@@ -1,0 +1,26 @@
+:root {
+  --bs-primary: #222E76;
+  --bs-primary-rgb: 34, 46, 118;
+  --bs-success: #76B729;
+  --bs-success-rgb: 118, 183, 41;
+  --bs-link-color: #222E76;
+  --bs-link-color-rgb: 34, 46, 118;
+}
+
+.btn-primary {
+  --bs-btn-bg: #222E76;
+  --bs-btn-border-color: #222E76;
+  --bs-btn-hover-bg: #1a245c;
+  --bs-btn-hover-border-color: #1a245c;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #222E76;
+  --bs-btn-border-color: #222E76;
+  --bs-btn-hover-bg: #222E76;
+  --bs-btn-hover-border-color: #222E76;
+}
+
+.text-bg-success {
+  color: #212529 !important;
+}
