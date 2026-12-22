@@ -202,4 +202,4 @@ liste.html, ligne 22 `<span class="navbar-toggler-icon"></span>`
 - [x] Journal placé dans `journal/seance-01/` du dépôt public
 - [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
 - [x] Sources placées dans `seance-01/`, commits poussés
-- [] Tag `seance-01` créé et poussé
+- [x] Tag `seance-01` créé et poussé
