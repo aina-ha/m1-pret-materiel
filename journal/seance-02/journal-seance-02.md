@@ -34,8 +34,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 01h45 | 1 | Création et initialisation de la base SQLite | | |
 | 02h04| 2 | 	Affichage dynamique des équipements| | |
 | 02h16| 3 |	Traitement et validation du formulaire | | |
-| | 4 | | | |
-| | 5 | | | |
+| 02h30| 4 | Affichage des détails et de l'historique des prêts| | |
+| 02h40 | 5 | Factorisation de l'en-tête et du pied de page | | |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -43,19 +43,19 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : Au premier lancement, la base est créée. Au deuxième, les tables sont supprimées puis recréées avec les données initiales. PDO::ERRMODE_EXCEPTION permet de signaler les erreurs sous forme d'exceptions. Le fichier SQLite n'est pas versionné car il peut être recréé avec init.php
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : Les deux permettent d'afficher une valeur mais la première écriture est plus courte. (int) permet de convertir l'identifiant en entier avant de l'utiliser dans le lien
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Après la redirection, F5 recharge simplement la page sans renvoyer le formulaire. Sans redirection, le navigateur pourrait demander de renvoyer les données
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 34 lignes étaient communes entre les trois pages avant la factorisation
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -67,13 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
-
+| Formulaire vide | Affichage des cinq messages d'erreur | Oui |
+| E-mail invalide | Message indiquant que l'e-mail est invalide | Oui |
+| Retour antérieur à la sortie | Enregistrement refusé et message d'erreur sur les dates | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Prêt enregistré et équipement passé à l'état Prêté | Oui |
+| Actualisation (F5) après enregistrement | Aucun nouvel enregistrement | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Enregistrement refusé, équipement indisponible | Oui |
 ---
 
 ## 4. Expériences de sécurité (partie 6)
@@ -102,15 +101,31 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : 1/1
+- **Essai seul avant le prompt** (durée, résultat) : complétion du schéma SQL, des clés primaires et de la liaison entre 2 tables
+- **Prompt envoyé** : À quoi servent les attributs ERRMODE_EXCEPTION et FETCH_ASSOC dans une connexion PDO ?
+- **Réponse retenue** (résumé) : 
+  - ERRMODE_EXCEPTION permet de signaler les erreurs SQL sous forme d'exceptions.
+  - FETCH_ASSOC permet de récupérer les résultats sous forme de tableaux associatifs en utilisant les noms des colonnes.
 - **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : exécution de php init.php 2  fois et vérification du fichier SQLite.
+- **Apprentissage** (une phrase, avec vos mots) : configuration d'une connexion PDO
 
 ### Échange n° 2
+
+- **Partie / niveau** : 2/1
+- **Essai seul avant le prompt** : reprise du tableau de la séance 1, connexion à la base et préparation de la requête SELECT.
+- **Prompt envoyé** : Quelle différence entre fetch et fetchAll avec PDO ? Comment parcourir les résultats obtenus?
+- **Réponse retenue** : 
+  - fetch récupère une ligne du résultat.
+  - fetchAll récupère toutes les lignes restantes sous forme de tableau.
+  - Utiliser foreach pour parcourir les équipements et afficher leurs informations.
+- **Réponse rejetée ou modifiée** : 
+- **Vérification effectuée** : affichage des quatre équipements dans le navigateur
+- **Apprentissage** : récupération et parcours des résultats d'une requête SQL
+
+
+### Échange n° 3
 
 - **Partie / niveau** :
 - **Essai seul avant le prompt** :
@@ -119,6 +134,39 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** :
+
+### Échange n° 4
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+### Échange n° 5
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+
+### Échange n° 6
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** :
+- **Réponse retenue** :
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -197,9 +245,9 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
+- [ x ] `php init.php` recrée la base sans erreur
+- [   x ] Numéro ETU renseigné en tête de journal
+- [ x ] Journal placé dans `journal/seance-02/` du dépôt public
 - [ ] Captures dans `journal/seance-02/captures/`
 - [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [ ] Tag `seance-02` créé et poussé

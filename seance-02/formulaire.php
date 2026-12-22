@@ -129,43 +129,13 @@ $equipements = $pdo->query(
      WHERE etat = 'Disponible'
      ORDER BY reference"
 )->fetchAll();
+
+$titre = 'Nouveau prêt';
+$pageActive = 'formulaire';
+require __DIR__ . '/inc/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nouveau prêt | Prêt de matériel</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-</head>
-<body>
-  <header>
-    <nav class="navbar navbar-expand-md bg-light border-bottom">
-      <div class="container">
-        <h1 class="mb-0">
-          <a class="navbar-brand" href="index.php">Prêt de matériel</a>
-        </h1>
-
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#navigation"
-                aria-controls="navigation" aria-expanded="false"
-                aria-label="Afficher la navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navigation">
-          <div class="navbar-nav">
-            <a class="nav-link" href="liste.php">Équipements</a>
-            <a class="nav-link active" aria-current="page" href="formulaire.php">Nouveau prêt</a>
-          </div>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <main class="container my-4">
+<main class="container my-4">
     <h2>Nouveau prêt</h2>
 
     <?php if (!empty($erreurs)): ?>
@@ -233,10 +203,4 @@ $equipements = $pdo->query(
     </form>
   </main>
 
-  <footer class="text-center text-muted border-top py-3">
-    <p class="mb-0">© 2026 ITUniversity</p>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php require __DIR__ . '/inc/footer.php'; ?>
