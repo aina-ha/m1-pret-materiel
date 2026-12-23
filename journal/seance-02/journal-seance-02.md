@@ -4,11 +4,11 @@
 |---|---|
 | **Numéro ETU** | ETU003090 |
 | **Nom et prénom** | ANDRIANALIZAKA Aina Harilala|
-| **Date** | 23/02/2026 |
-| **Durée réelle** | |
+| **Date** | 23/12/2026 |
+| **Durée réelle** | 2h30 |
 | **Dépôt public** | https://github.com/aina-ha/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** |  7f539fb  |
 | **Système et version de PHP** |Ubuntu 24.04, PHP 8.3.6 |
 
 ---
@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 02h30| 4 | Affichage des détails et de l'historique des prêts| | |
 | 02h40 | 5 | Factorisation de l'en-tête et du pied de page | | |
 | 02h50 | 6 | Tests et corrections des failles SQL et XSS | | |
-| | 7 | | | |
+| 03h05 | 7 | Création du tableau de bord| | |
 
 ### Questions posées par le TP
 
@@ -55,12 +55,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse : 34 lignes étaient communes entre les trois pages avant la factorisation
+> Réponse : 34 lignes étaient communes entre les trois pages avant la factorisation. Si le fichier est introuvable, include affiche un avertissement et l'exécution continue alors que require arrête normalement l'exécution. Un problème peut survenir si une variable utilisée dans le fichier inclus n'est pas définie dans la page principale
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
-
+> Réponse : non, une requête préparée protège contre les injections SQL, tandis que l'échappement HTML protège contre les failles XSS lors de l'affichage. Les 2 protections sont complémentaires
 ---
 
 ## 3. Tests du formulaire (partie 3)
@@ -128,7 +127,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 - **Partie / niveau** :  3/2 
 - **Essai seul avant le prompt** : récupération des données avec $_POST, chargement des équipements disponibles et validation des champs obligatoires
-- **Prompt envoyé** : Comment faire pour que l'enregistrement du prêt et le changement d'état de l'équipement se fassent ensemble, sans risque d'enregistrer seulement l'un des deux ?
+- **Prompt envoyé** : Comment faire pour que l'enregistrement du prêt et le changement d'état de l'équipement se fassent ensemble, sans risque d'enregistrer seulement l'un des 2?
 - **Réponse retenue** : 
   - Démarrer une transaction avec beginTransaction().
   - Exécuter les requêtes d'enregistrement et de modification dans cette transaction.
@@ -180,13 +179,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 7
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
+- **Partie / niveau** : 7/3
+- **Essai seul avant le prompt** : préparation de la structure du tableau de bord et recherche d'une requête utilisant COUNT
+- **Prompt envoyé** : Comment compter les équipements selon leur état avec une seule requête même si certains états n'ont aucun équipement?
 - **Réponse retenue** :
+    - Utiliser COUNT(*) avec GROUP BY etat.
+  - Initialiser les trois compteurs à zéro.
+  - Mettre à jour les compteurs en parcourant les résultats de la requête.
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : comparaison des compteurs avec les états affichés dans la liste
+- **Apprentissage** : utilisation des fonctions de regroupement SQL
 
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
@@ -203,12 +205,13 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ---
 
+
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** : D
+- **Démarche suivie** : utilisation de COUNT(*) et GROUP BY etat pour compter les équipements par état avec une seule requête SQL
+- **Résultat** : affichage du nombre d'équipements disponibles, prêtés et en panne dans 3 cartes Bootstrap
+- **Limites constatées** : compteurs actualisés au rechargement de la page
 
 ---
 
@@ -216,51 +219,52 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET transmet les données dans l'URL, comme l'identifiant d'un équipement. POST transmet les données dans le corps de la requête, comme les informations du formulaire de prêt
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Pour séparer les valeurs saisies de la requête SQL et éviter les injections SQL
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> Elle permet d'afficher les caractères spéciaux comme du texte et d'éviter les failles XSS
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Pour éviter un nouvel envoi du formulaire lors de l'actualisation de la page
 
 **5. Différence entre `include` et `require`**
 
-> 
+> Si le fichier est introuvable, include affiche un avertissement et l'exécution continue, alors que require arrête normalement l'exécution
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> Mélange des requêtes SQL et du HTML dans les pages et répétition de certaines parties du code
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : utilisation des requêtes préparées
+- **Une notion encore floue** : différence entre les modes de récupération des résultats avec PDO
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : inc/db.php, ligne 8 : $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+- **Part du travail assistée par l'IA** (estimation en %) : 50
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 3** :
+  1. Requêtes SQL directement dans les pages PHP.
+  2. Répétition de la gestion des couleurs des états.
+  3. Validation, enregistrement et affichage du formulaire dans le même fichier.
+    
+- **Question à poser en début de séance 3** : Comment séparer le traitement des données de leur affichage?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☑ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☑ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☑ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☑| ☐ |
+| Échappement et failles XSS | ☐ |☑ | ☐ | ☐ |
 
 ---
 
@@ -269,6 +273,6 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 - [ x ] `php init.php` recrée la base sans erreur
 - [   x ] Numéro ETU renseigné en tête de journal
 - [ x ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [ x ] Captures dans `journal/seance-02/captures/`
+- [ x ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [ ] Tag `seance-02` créé et poussé
