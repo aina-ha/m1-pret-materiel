@@ -39,7 +39,7 @@ Trois défauts repérés à la séance 2 :
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 01h05| 1 | Création du point d'entrée unique + configuration connexion PDO| | |
-| | 2 | | | |
+|01h20 | 2 | 	Création des routes et du routeur | Fonction repartir introuvable | Ajout de la fonction dans router.php |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -53,7 +53,7 @@ Trois défauts repérés à la séance 2 :
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : L'opérateur ... permet de transmettre les éléments du tableau comme paramètres de la fonction. Une erreur 404 indique que la route ou la ressource est introuvable alors qu'une erreur 405 indique que la méthode HTTP n'est pas autorisée. La conversion en entier permet de transmettre les identifiants avec le bon type.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -96,6 +96,32 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
+- **Partie / niveau** : 1/1
+- **Essai seul avant le prompt (durée, résultat)** : création de public/index.php, observation de la méthode, de l'URI et des paramètres sur plusieurs adresses, récupération du chemin avec parse_url et début de la fonction chemin_courant()
+- **Prompt envoyé** : Comment traiter les chemins avec une barre oblique finale sans que le chemin / de la page d'accueil devienne vide ?
+- **Réponse retenue (résumé)** : 
+  - Récupérer le chemin avec parse_url() et PHP_URL_PATH.
+  - Utiliser rtrim($chemin, '/') pour supprimer les barres obliques finales.
+  - Traiter séparément le cas où le chemin est /.
+- **Réponse rejetée ou modifiée, avec la raison** : utilisation de str_replace() pour retirer les / car elle supprimerait également les séparateurs à l'intérieur du chemin
+- **Vérification effectuée (documentation, test, relecture du code)** : comparaison des résultats obtenus pour /, /equipements/ et /equipements/3?q=cam
+- **Apprentissage (une phrase, avec vos mots)** : récupération et normalisation du chemin d'une requête HTTP
+
+### Échange n° 2
+
+- **Partie / niveau** : 2/1
+- **Essai seul avant le prompt (durée, résultat)** : création de la table des routes, complétion des expressions régulières, utilisation de preg_match pour comparer les chemins et récupération des valeurs capturées dans un tableau
+- **Prompt envoyé** : Comment transmettre uniquement les identifiants capturés par preg_match à une fonction qui attend des paramètres entiers ?
+- **Réponse retenue (résumé)** : 
+  - Utiliser array_shift() pour retirer la correspondance complète du tableau.
+  - Utiliser array_map('intval', $trouve) pour convertir les valeurs capturées en entiers.
+  - Utiliser l'opérateur ... pour transmettre les éléments du tableau comme paramètres de la fonction.
+- **Réponse rejetée ou modifiée, avec la raison** : transmettre directement le tableau à la fonction car celle-ci attend un identifiant entier et non un tableau
+- **Vérification effectuée (documentation, test, relecture du code)** : test des routes contenant un identifiant numérique et vérification du paramètre reçu par l'action
+- **Apprentissage (une phrase, avec vos mots)** : récupération, conversion et transmission des paramètres d'une route
+
+### Échange n° 3
+
 - **Partie / niveau** :
 - **Essai seul avant le prompt (durée, résultat)** :
 - **Prompt envoyé** :
@@ -104,7 +130,30 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
 
-### Échange n° 2
+
+### Échange n° 4
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** :
+- **Réponse retenue (résumé)** :
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+
+
+### Échange n° 5
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** :
+- **Réponse retenue (résumé)** :
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+
+
+### Échange n° 6
 
 - **Partie / niveau** :
 - **Essai seul avant le prompt (durée, résultat)** :
@@ -124,7 +173,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Call to undefined function repartir() (Standard input code, ligne 16) | Fonction repartir absente du fichier chargé |  Ajout de la fonction dans router.php | Vérifier le contenu et l'enregistrement du fichier|
 
 ---
 

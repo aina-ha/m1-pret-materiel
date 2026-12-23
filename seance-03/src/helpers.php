@@ -6,3 +6,10 @@ function chemin_courant(): string
 
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
+
+function erreur(int $code, string $message): void
+{
+    http_response_code($code);
+
+    echo $code . ' : ' . $message;
+}
