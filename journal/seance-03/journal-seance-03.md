@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003090 |
 | **Nom et prénom** | ANDRIANALIZAKA Aina Harilala |
 | **Date** | 24/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 2h |
 | **Dépôt public** |  https://github.com/aina-ha/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 4ec840a |
 | **Système et version de PHP** | Ubuntu 24.04, PHP 8.3.6 |
 
 ---
@@ -83,8 +83,8 @@ Trois défauts repérés à la séance 2 :
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : http://localhost:8000/pret.sqlite — résultat attendu : code 200 et possibilité de télécharger la base
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : résultats attendus 404, 404 et 404
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : http://localhost:8005/pret.sqlite, code 200, possibilité de télécharger la base
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404, 404 et 404.
 - **Explication du risque** : lorsqu'une base de données se trouve dans le dossier public, un utilisateur peut la télécharger directement sans passer par les contrôles de l'application
 - **Règle d'architecture retenue** : placer les fichiers sources, la configuration et la base de données en dehors du dossier public
 
@@ -204,60 +204,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Un seul fichier reçoit les requêtes et les dirige vers l'action correspondante. Cela évite de répéter certains traitements dans chaque page
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Pour empêcher l'accès direct aux fichiers de configuration, au code source et à la base de données
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Il contient l'adresse demandée avec ses paramètres. On utilise parse_url avec PHP_URL_PATH pour récupérer le chemin
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 signifie que la route ou la ressource n'existe pas. 405 signifie que la méthode HTTP utilisée n'est pas autorisée
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> ob_start() permet de stocker temporairement l'affichage et ob_get_clean() permet de récupérer ce contenu pour l'intégrer dans le layout
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> Les actions sont définies sous forme de fonctions globales et les requêtes SQL se trouvent directement dans ces fonctions
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : fonctionnement du routeur et du point d'entrée unique
+- **Une notion encore floue** : le rôle des symboles `#`, `^` et `$` dans la définition des routes
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : src/routes.php, ligne 5 : `['GET', '#^/equipements$#', 'action_liste'],`
+- **Part du travail assistée par l'IA** (estimation en %) : 50
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 4** :
+  1. Utilisation de fonctions globales pour les actions.
+  2. Requêtes SQL directement dans les actions.
+  3. Validation et enregistrement des prêts dans une même fonction.
+- **Question à poser en début de séance 4** : Comment mieux organiser les actions et les requêtes SQL à l'aide de classes ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☑ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☑ | ☐ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ |  ☑| ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☑| ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☑ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ x ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ x ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ x ] Numéro ETU renseigné en tête de journal
-- [ x ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ x ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
 - [ ] Tag `seance-03` créé et poussé
