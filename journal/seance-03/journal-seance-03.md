@@ -41,7 +41,7 @@ Trois défauts repérés à la séance 2 :
 | 01h05| 1 | Création du point d'entrée unique + configuration connexion PDO| | |
 |01h20 | 2 | 	Création des routes et du routeur | Fonction repartir introuvable | Ajout de la fonction dans router.php |
 | 01h40 | 3 | Migration des pages vers les actions et les gabarits | | |
-| | 4 | | | |
+| 01h55 | 4 | Tests du routeur et des codes HTTP| | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -69,15 +69,15 @@ Trois défauts repérés à la séance 2 :
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200 — Affichage de l'accueil | Oui |
+| `GET /equipements/` | 200 — Affichage de la liste | Oui |
+| `GET /equipements/3?q=x` | 200 — Affichage de l'équipement 3 | Oui |
+| `GET /equipements/999` | 404 — Équipement introuvable | Oui |
+| `GET /equipements/abc` | 404 — Route introuvable | Oui |
+| `POST /equipements` | 405 — Méthode non autorisée | Oui |
+| `GET /prets/3/retour` | 405 — Méthode non autorisée | Oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | 409 — Prêt déjà rendu | Oui |
+| `GET /index.php` | 404 — Route introuvable | Oui |
 
 ---
 
@@ -137,13 +137,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 4
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : 4/2
+- **Essai seul avant le prompt (durée, résultat)** : tests des routes avec curl, vérification des codes HTTP, comparaison des chemins valides et invalides et envoi de requêtes avec différentes méthodes
+- **Prompt envoyé** : Comment faire la différence entre un chemin qui n'existe pas et un chemin qui existe mais qui n'accepte pas la méthode HTTP utilisée ?
+- **Réponse retenue (résumé)** : 
+  - Vérifier d'abord si le chemin correspond à un motif de la table des routes.
+  - Utiliser une variable $chemin_connu pour mémoriser cette correspondance.
+  - Vérifier ensuite la méthode HTTP.
+  - Renvoyer 405 si le chemin existe mais que la méthode n'est pas autorisée, sinon 404
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : comparaison de GET /equipements/abc, POST /equipements et GET /prets/3/retour
+- **Apprentissage (une phrase, avec vos mots)** : - distinction entre les erreurs de chemin et les erreurs de méthode
 
 
 ### Échange n° 5
@@ -244,10 +248,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [ x ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
 - [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
 - [ x ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
+- [ x ] Journal placé dans `journal/seance-03/` du dépôt public
 - [ ] Captures dans `journal/seance-03/captures/`
 - [ ] Sources placées dans `seance-03/`, commits poussés
 - [ ] Tag `seance-03` créé et poussé
