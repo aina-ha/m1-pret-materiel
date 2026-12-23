@@ -40,7 +40,7 @@ Trois défauts repérés à la séance 2 :
 |---|---|---|---|---|
 | 01h05| 1 | Création du point d'entrée unique + configuration connexion PDO| | |
 |01h20 | 2 | 	Création des routes et du routeur | Fonction repartir introuvable | Ajout de la fonction dans router.php |
-| | 3 | | | |
+| 01h40 | 3 | Migration des pages vers les actions et les gabarits | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -57,7 +57,7 @@ Trois défauts repérés à la séance 2 :
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Seul public/index.php est accessible directement. La connexion à la base, la navigation et la mise en page sont maintenant centralisées au lieu d'être répétées dans chaque page.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -122,13 +122,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 3
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : 3/2
+- **Essai seul avant le prompt (durée, résultat)** : déplacement des requêtes SQL dans actions.php, récupération des données dans les fonctions d'action, séparation du HTML dans les gabarits et préparation de la mise en page commune
+- **Prompt envoyé** : Comment récupérer le HTML généré par un gabarit dans une variable pour l'insérer ensuite dans layout.php ?
+- **Réponse retenue (résumé)** : 
+  - Utiliser extract() pour transmettre les données au gabarit.
+  - Démarrer la mise en tampon avec ob_start().
+  - Inclure le gabarit, puis récupérer son contenu avec ob_get_clean().
+  - Insérer le contenu obtenu dans la variable $contenu utilisée par le layout.
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : affichage des pages liste, détail et formulaire avec le même en-tête et le même pied de page
+- **Apprentissage (une phrase, avec vos mots)** : utilisation de la mise en tampon pour séparer les gabarits et la logique de l'application
 
 
 ### Échange n° 4
@@ -242,7 +246,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 - [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
 - [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
+- [ x ] Numéro ETU renseigné en tête de journal
 - [ ] Journal placé dans `journal/seance-03/` du dépôt public
 - [ ] Captures dans `journal/seance-03/captures/`
 - [ ] Sources placées dans `seance-03/`, commits poussés
