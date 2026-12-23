@@ -5,9 +5,12 @@ $pdo = connecter();
 
 $q = isset($_GET['q']) && is_string($_GET['q']) ? trim($_GET['q']) : '';
 
-$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";
+$sql = "SELECT * FROM equipements WHERE designation LIKE :q ORDER BY reference";
 
-$equipements = $pdo->query($sql)->fetchAll();
+$stmt = $pdo->prepare($sql);
+$stmt->execute(['q' => '%' . $q . '%']);
+
+$equipements = $stmt->fetchAll();
 
 $titre = 'Équipements';
 $pageActive = 'liste';
