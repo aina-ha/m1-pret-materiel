@@ -38,7 +38,7 @@ Trois défauts repérés à la séance 2 :
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 01h05| 1 | Création du point d'entrée unique + configuration connexion PDO| | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -49,7 +49,7 @@ Trois défauts repérés à la séance 2 :
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Avant rtrim, les deux chemins sont différents. Après rtrim, ils correspondent à la même route. Le dossier public est utilisé comme racine pour ne pas exposer les fichiers sources, la configuration et la base de données
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
