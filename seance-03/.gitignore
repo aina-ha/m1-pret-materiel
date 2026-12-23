@@ -1,0 +1,4 @@
+data/*.sqlite
+
+public/*.sqlite
+data/*.log
