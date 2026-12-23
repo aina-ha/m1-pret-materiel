@@ -43,7 +43,7 @@ Trois défauts repérés à la séance 2 :
 | 01h40 | 3 | Migration des pages vers les actions et les gabarits | | |
 | 01h55 | 4 | Tests du routeur et des codes HTTP| | |
 | 02h05 | 5 |  Test de l'exposition de la base SQLite |Base accessible depuis public/ | Remise de la base dans data/ |
-| | 6 | | | |
+| 02h25| 6 |Journalisation des requêtes HTTP | | |
 
 ### Questions posées par le TP
 
@@ -166,13 +166,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 6
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
+- **Partie / niveau** : 6/3
+- **Essai seul avant le prompt (durée, résultat)** : récupération de la méthode HTTP et du chemin courant dans index.php, préparation du format des lignes du journal et recherche d'une manière de récupérer le code de réponse
+- **Prompt envoyé** : Comment enregistrer le code HTTP réellement retourné par une action, même lorsque celle-ci effectue une redirection suivie d'un exit ?
 - **Réponse retenue (résumé)** :
+  - Utiliser register_shutdown_function() pour exécuter la journalisation à la fin de la requête.
+  - Récupérer le code de réponse avec http_response_code().
+  - Utiliser file_put_contents() avec FILE_APPEND pour ajouter les informations sans supprimer les lignes précédentes.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test de plusieurs routes et comparaison des méthodes, chemins et codes HTTP avec les informations du fichier acces.log
+- **Apprentissage (une phrase, avec vos mots)** : journalisation des requêtes et récupération du code de réponse final
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -190,10 +193,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** : C
+- **Démarche suivie** : ajout d'une fonction dans index.php pour enregistrer les requêtes dans data/acces.log
+- **Résultat** : affichage de la date, méthode HTTP, chemin et code de réponse dans le fichier acces.log
+- **Limites constatées** : le fichier augmente progressivement de taille à chaque requête et les anciennes lignes ne sont pas supprimées automatiquement
 
 ---
 
@@ -255,6 +258,6 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [ x ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
 - [ x ] Numéro ETU renseigné en tête de journal
 - [ x ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
+- [ x ] Captures dans `journal/seance-03/captures/`
 - [ ] Sources placées dans `seance-03/`, commits poussés
 - [ ] Tag `seance-03` créé et poussé
