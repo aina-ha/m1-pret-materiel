@@ -42,7 +42,7 @@ Trois défauts repérés à la séance 2 :
 |01h20 | 2 | 	Création des routes et du routeur | Fonction repartir introuvable | Ajout de la fonction dans router.php |
 | 01h40 | 3 | Migration des pages vers les actions et les gabarits | | |
 | 01h55 | 4 | Tests du routeur et des codes HTTP| | |
-| | 5 | | | |
+| 02h05 | 5 |  Test de l'exposition de la base SQLite |Base accessible depuis public/ | Remise de la base dans data/ |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -61,7 +61,7 @@ Trois défauts repérés à la séance 2 :
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Les fichiers contenant des informations sensibles doivent rester en dehors du dossier public afin de ne pas être accessibles directement depuis le navigateur.
 
 ---
 
@@ -83,10 +83,10 @@ Trois défauts repérés à la séance 2 :
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : http://localhost:8000/pret.sqlite — résultat attendu : code 200 et possibilité de télécharger la base
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : résultats attendus 404, 404 et 404
+- **Explication du risque** : lorsqu'une base de données se trouve dans le dossier public, un utilisateur peut la télécharger directement sans passer par les contrôles de l'application
+- **Règle d'architecture retenue** : placer les fichiers sources, la configuration et la base de données en dehors du dossier public
 
 ---
 
@@ -152,13 +152,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 5
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
+- **Partie / niveau** : 5/2
+- **Essai seul avant le prompt (durée, résultat)** : déplacement temporaire de la base SQLite dans public/, modification de DB_FILE, test de l'adresse du fichier et vérification de l'accessibilité des fichiers situés dans src/ et templates/
+- **Prompt envoyé** : Pourquoi la base SQLite reste-t-elle accessible directement depuis le navigateur alors que son adresse n'est pas définie dans le routeur ?
 - **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+  - Le serveur peut servir directement les fichiers présents dans le dossier public.
+  - L'accès à ces fichiers ne nécessite pas de passer par le point d'entrée PHP.
+  - Les fichiers sensibles doivent donc rester hors du dossier public.
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : comparaison des codes HTTP avant le déplacement de la base et après sa remise dans data/
+- **Apprentissage (une phrase, avec vos mots)** : séparation des fichiers publics et privés pour limiter leur accessibilité
 
 
 ### Échange n° 6
@@ -249,7 +252,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 10. Liste de contrôle avant rendu
 
 - [ x ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [ x ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
 - [ x ] Numéro ETU renseigné en tête de journal
 - [ x ] Journal placé dans `journal/seance-03/` du dépôt public
 - [ ] Captures dans `journal/seance-03/captures/`
